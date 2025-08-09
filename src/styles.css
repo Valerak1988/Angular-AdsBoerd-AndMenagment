@@ -1,0 +1,46 @@
+/* === ICONS & FONTS === */
+@import "~bootstrap-icons/font/bootstrap-icons.css";
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c&family=Rubik+Dirt&display=swap');
+
+
+html, body {
+  min-height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  background: url('https://img.lovepik.com/background/20211022/large/lovepik-rusty-scratched-texture-background-image_500874585.jpg') no-repeat center center fixed;
+  background-size: cover;
+  overflow-x: hidden;
+}
+
+
+.custom-dialog-container .mat-dialog-container {
+  min-height: 440px;
+  border-radius: 18px;
+  padding: 32px 28px;
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(60,72,180,0.18), 0 2px 6px rgba(0,0,0,0.08);
+  z-index: 5000 !important;
+  position: relative;
+  animation: dialogIn 0.3s cubic-bezier(0.5, 2, 0.5, 1);
+}
+
+
+.cdk-overlay-container,
+.cdk-global-overlay-wrapper {
+  align-items: center !important;
+  justify-content: center !important;
+  display: flex !important;
+  z-index: 5000 !important;
+}
+
+
+.custom-dialog-container .mat-dialog-container {
+  animation: dialogIn 0.3s cubic-bezier(0.5, 2, 0.5, 1);
+}
+@keyframes dialogIn {
+  0% { opacity: 0; transform: scale(0.97) translateY(40px);}
+  100% { opacity: 1; transform: scale(1) translateY(0);}
+}
+
+

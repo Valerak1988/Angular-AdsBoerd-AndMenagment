@@ -1,0 +1,79 @@
+<header class="custom-navbar">
+  <nav>
+    <ul class="navbar-logo">
+      <li>
+        <img src="assets/icons8-angularjs-128.png" alt="logo" class="logo-img" />
+        <span class="co-logo">ANGULAR</span>
+      </li>
+    </ul>
+
+    <div class="navbar-greeting" *ngIf="currentUserName">
+      <span class="greet-text">
+        שלום, <span class="greeting-name">{{ currentUserName }}</span>
+      </span>
+
+      <span class="profile-pic-wrapper" aria-hidden="true">
+        <ng-container *ngIf="currentUserPhoto; else defaultIcon">
+          <img [src]="currentUserPhoto" alt="תמונת פרופיל" class="profile-pic" />
+        </ng-container>
+        <ng-template #defaultIcon>
+          <div class="profile-icon-circle">
+            <i class="bi bi-person-circle"></i>
+          </div>
+        </ng-template>
+      </span>
+    </div>
+
+    <ul class="navbar-links">
+      <li>
+        <button class="noselect blue" (click)="openAboutModal()">על הפרויקט</button>
+      </li>
+      <li>
+        <button class="noselect green" (click)="openContactModal()">צור קשר</button>
+      </li>
+      <li>
+        <button class="noselect red" (click)="logout()">התנתק</button>
+      </li>
+    </ul>
+  </nav>
+  <hr class="navbar-divider" />
+</header>
+
+<div class="custom-modal-backdrop" *ngIf="showAboutModal" (click)="closeModals()"></div>
+<div class="custom-modal" *ngIf="showAboutModal" tabindex="-1" role="dialog" aria-label="אודות הפרויקט">
+  <div class="modal-content">
+    <img src="assets/angular-3-logo-svgrepo-com.svg" alt="Angular" class="modal-img" />
+    <h2 class="modal-title">על הפרויקט</h2>
+    <p class="modal-text">
+      פרויקט דוגמה לפורום מודרני ב-Angular<br>
+      מערכת דינמית עם ניהול מודעות, קטגוריות, דירוגים, והכל בטכנולוגיה עכשווית!
+    </p>
+    <button class="modal-close-btn" (click)="closeModals()">סגור</button>
+  </div>
+</div>
+
+
+<div class="custom-modal-backdrop" *ngIf="showContactModal" (click)="closeModals()"></div>
+<div class="custom-modal" *ngIf="showContactModal" tabindex="-1" role="dialog" aria-label="צור קשר">
+  <div class="modal-content contact">
+    <h2 class="modal-title">צור קשר</h2>
+    <div class="contact-columns">
+      <div class="contact-col">
+        <i class="bi bi-person-circle contact-icon"></i>
+        <div class="contact-name">Valery<br>Kornilov</div>
+        <div class="contact-email">varishkinv&#64;gmail.com</div>
+      </div>
+      <div class="contact-col">
+        <i class="bi bi-person-circle contact-icon"></i>
+        <div class="contact-name">Orel<br>Levi</div>
+        <div class="contact-email">orel&#64;gmail.com</div>
+      </div>
+      <div class="contact-col">
+        <i class="bi bi-person-circle contact-icon"></i>
+        <div class="contact-name">Vered<br>Haim</div>
+        <div class="contact-email">vered&#64;gmail.com</div>
+      </div>
+    </div>
+    <button class="modal-close-btn" (click)="closeModals()">סגור</button>
+  </div>
+</div>

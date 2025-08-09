@@ -1,0 +1,142 @@
+<div class="category-edit-panel" #panelAnchor>
+  <div *ngIf="formSubmitted && categoryForm.invalid" class="system-alert">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    לא ניתן לשמור קטגוריה — חובה למלא את כל השדות החיוניים.
+  </div>
+
+  <div #formAnchor class="add-category-form-outer" *ngIf="showAddForm" [@slideAddCategory]>
+    <form [formGroup]="categoryForm" (ngSubmit)="addCategory()" class="add-category-card form-layout">
+      <div class="form-title mb-4">
+        <i class="bi bi-plus-circle"></i>
+        {{ editMode ? 'עריכת קטגוריה' : 'הוספת קטגוריה' }}
+      </div>
+      <div class="form-grid">
+        <div class="fields-col">
+          <div class="form-group mb-3">
+            <label>שם קטגוריה</label>
+            <input type="text" class="form-control custom-input"
+              formControlName="name"
+              placeholder="שם" />
+            <div *ngIf="categoryForm.get('name')?.invalid && (categoryForm.get('name')?.touched || formSubmitted)" class="form-text text-danger">
+              <i class="bi bi-x-circle" style="margin-left:6px;font-size:1.15em;"></i>
+              חובה להזין שם
+            </div>
+          </div>
+          <div class="form-group mb-3">
+            <label>פירוט</label>
+            <textarea class="form-control custom-input details-input"
+              formControlName="description"
+              placeholder="פירוט"></textarea>
+          </div>
+        </div>
+        <div class="preview-col">
+          <label class="preview-label">תצוגה מקדימה</label>
+          <label class="preview-img-fancy preview-large" tabindex="0">
+            <input 
+              type="file" 
+              class="preview-file-input"
+              (change)="onFileSelected($event)"
+              accept="image/*"
+              tabindex="-1"
+              hidden
+            />
+            <ng-container *ngIf="previewImage; else placeholder">
+              <img [src]="previewImage" alt="תמונה" class="img-thumbnail" />
+            </ng-container>
+            <ng-template #placeholder>
+              <div class="img-placeholder-fancy d-flex align-items-center justify-content-center">
+                <i class="bi bi-image" style="font-size: 2.6rem;"></i>
+                <div class="preview-text-fancy">תצוגת מקדימה</div>
+              </div>
+            </ng-template>
+            <div class="edit-icon-fancy">
+              <i class="bi bi-cloud-arrow-up"></i>
+            </div>
+          </label>
+        </div>
+      </div>
+      <div class="category-edit-controls mt-3 d-flex justify-content-center gap-3">
+        <button type="submit" class="btn btn-add-category"
+          [disabled]="isLoading">
+          <i class="bi bi-plus-circle"></i>
+          {{ editMode ? 'שמור שינוי' : 'הוסף קטגוריה' }}
+        </button>
+        <button type="button" class="btn btn-cancel"
+          [disabled]="isLoading" (click)="toggleAddCategory()">
+          <i class="bi bi-x-circle"></i>
+          ביטול
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <span class="category-title">ניהול קטגוריות</span>
+
+  <div class="category-edit-controls mb-4 d-flex justify-content-center gap-3">
+    <button class="btn btn-add-category" type="button" (click)="toggleAddCategory()">
+      <i class="bi bi-plus-circle"></i> הוסף קטגוריה
+    </button>
+    <button class="btn btn-cancel" type="button" (click)="onClose()">
+      <i class="bi bi-x-circle"></i> סגור
+    </button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="category-table table align-middle">
+      <thead>
+        <tr>
+          <th (click)="sortTable('name')" style="cursor:pointer">
+            שם קטגוריה
+            <span *ngIf="sortColumn==='name'">
+              <i class="bi" [ngClass]="{
+                'bi-caret-up-fill': sortDirection==='asc',
+                'bi-caret-down-fill': sortDirection==='desc'
+              }"></i>
+            </span>
+          </th>
+          <th>פירוט</th>
+          <th>תמונה</th>
+          <th (click)="sortTable('date')" style="cursor:pointer">
+            תאריך יצירה/עדכון
+            <span *ngIf="sortColumn==='date'">
+              <i class="bi" [ngClass]="{
+                'bi-caret-up-fill': sortDirection==='asc',
+                'bi-caret-down-fill': sortDirection==='desc'
+              }"></i>
+            </span>
+          </th>
+          <th>פעולות</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of categories; let i = index">
+          <td>{{ c.name }}</td>
+          <td>{{ c.description }}</td>
+          <td>
+            <img [src]="c.imageUrl" alt="קטגוריה" width="48" height="48">
+          </td>
+          <td>
+            <div>
+              <b>נוצר:</b>
+              <span *ngIf="c.createdAt?.toDate">{{ c.createdAt.toDate() | date:'dd/MM/yy HH:mm' }}</span>
+              <span *ngIf="!c.createdAt?.toDate">{{ c.createdAt | date:'dd/MM/yy HH:mm' }}</span>
+            </div>
+            <div *ngIf="c.updatedAt">
+              <b>עודכן:</b>
+              <span *ngIf="c.updatedAt?.toDate">{{ c.updatedAt.toDate() | date:'dd/MM/yy HH:mm' }}</span>
+              <span *ngIf="!c.updatedAt?.toDate">{{ c.updatedAt | date:'dd/MM/yy HH:mm' }}</span>
+            </div>
+          </td>
+          <td>
+            <button class="btn btn-table btn-table-edit" (click)="toggleAddCategory(c, i)" title="עריכת קטגוריה">
+              <i class="bi bi-pencil-square"></i>
+            </button>
+            <button class="btn btn-table btn-table-delete" (click)="deleteCategory(i)" title="מחיקת קטגוריה">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

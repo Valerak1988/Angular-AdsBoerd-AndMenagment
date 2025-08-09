@@ -1,0 +1,40 @@
+<div class="background">
+  <div class="shape"></div>
+  <div class="shape"></div>
+</div>
+
+<form (submit)="onSubmit()">
+  <h3>התחברות</h3>
+
+  <label for="email">אימייל</label>
+  <input
+    id="email"
+    type="email"
+    placeholder="הזן כתובת אימייל"
+    [(ngModel)]="email"
+    name="email"
+    required
+  />
+
+  <label for="password">סיסמה</label>
+  <input
+    id="password"
+    type="password"
+    placeholder="הזן סיסמה"
+    [(ngModel)]="password"
+    name="password"
+    required
+  />
+
+  <button type="submit" [disabled]="loading || !email || !password">
+    {{ loading ? 'מתחבר...' : 'התחבר' }}
+  </button>
+
+  <div *ngIf="errorMsg" class="error" style="margin-top:8px;">
+    {{ errorMsg }}
+  </div>
+
+  <a class="register-link" routerLink="/auth/signin">
+    לא רשום? צור חשבון
+  </a>
+</form>

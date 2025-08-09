@@ -1,0 +1,76 @@
+<div class="all-posts-panel" #panelAnchor [@slidePosts]>
+  <span class="category-title">כל המודעות</span>
+
+  <div class="filter-bar-container mb-3">
+    <app-filter-bar
+      [categories]="categories"
+      (filterChange)="onFilterChange($event)">
+    </app-filter-bar>
+  </div>
+
+  <div class="posts-list-container">
+    <ng-container *ngFor="let post of posts; let idx = index">
+      <div class="post-card shadow-sm mb-4" (click)="openPostDetails(post, idx)">
+        <div class="post-img-wrapper">
+          <img [src]="post.imageUrl || 'https://via.placeholder.com/350x170?text=No+Image'" alt="תמונה">
+        </div>
+
+        <div class="post-content">
+          <!-- כותרת למעלה, מוגדלת -->
+          <h3 class="post-title">{{ post.title }}</h3>
+
+          <div class="post-meta-row">
+            <div class="meta-left">
+              <span class="badge-category" [ngClass]="getCategoryInfo(post.categoryId).color">
+                {{ getCategoryInfo(post.categoryId).name }}
+              </span>
+              <span class="text-muted ms-3">{{ getPostDate(post) }}</span>
+            </div>
+
+            <div class="meta-right" *ngIf="post.ratingCount && post.ratingCount > 0">
+              <span class="rating-badge" [attr.aria-label]="'דירוג ' + (post.rating | number:'1.1-1')">
+                <i class="bi bi-star-fill"></i>
+                <span class="avg">{{ post.rating | number:'1.1-1' }}</span>
+                <span class="cnt">({{ post.ratingCount }})</span>
+              </span>
+            </div>
+          </div>
+
+          <p class="post-snippet text-muted mb-2">{{ getShortContent(post.content, 18) }}</p>
+
+          <button class="btn btn-read-more mt-auto" (click)="$event.stopPropagation(); openPostDetails(post, idx)">
+            לקריאה נוספת
+            <i class="bi bi-arrow-right-circle-fill"></i>
+          </button>
+        </div>
+      </div>
+
+      <ng-container *ngIf="selectedPost && selectedIndex === idx">
+        <div class="post-details-panel" [@slidePanel] id="detailsPanel">
+          <app-post-details
+            [post]="selectedPost"
+            (closeDetails)="closeDetails()">
+          </app-post-details>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+
+  <div class="pager" *ngIf="totalPages > 1">
+    <button class="pg-btn prev" (click)="prevPage()" [disabled]="pageIndex === 0">הקודם</button>
+
+    <span class="ellipsis" *ngIf="showLeftEllipsis()">…</span>
+
+    <button
+      class="pg-btn num"
+      *ngFor="let p of pageNumbers()"
+      [class.active]="p === pageIndex"
+      (click)="goToPage(p)">
+      {{ p + 1 }}
+    </button>
+
+    <span class="ellipsis" *ngIf="showRightEllipsis()">…</span>
+
+    <button class="pg-btn next" (click)="nextPage()" [disabled]="pageIndex === totalPages - 1">הבא</button>
+  </div>
+</div>

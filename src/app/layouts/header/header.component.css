@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@700;900&display=swap');
+
+.main-header {
+  width: 100vw;
+  min-height: 220px;
+  max-height: 320px;
+  height: 23vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.header-bg {
+  width: 100vw;
+  min-height: 220px;
+  max-height: 320px;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.header-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.64) 0%, rgba(0,0,0,0.19) 50%, rgba(0,0,0,0.64) 100%);
+  z-index: 2;
+}
+
+.header-title {
+  position: relative;
+  z-index: 3;
+  width: 100vw;
+  height: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-effect-main {
+  color: transparent;
+  font-family: 'Alumni Sans', Arial, sans-serif;
+  font-size: clamp(2.3rem, 7vw, 5.3rem);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  -webkit-text-stroke: 2px #fff;
+  -webkit-text-fill-color: transparent;
+  text-shadow:
+    2px 2px 10px #51ffe8,
+    0 4px 32px #06c0f3a9,
+    0 0 60px #52ff63,
+    0 1px 0 #e8fff5;
+  animation: flicker 0.8s ease-in-out infinite alternate;
+  margin: 0 0 18px 0;
+}
+
+.text-effect-sub {
+  color: #fff;
+  font-family: 'Alumni Sans', Arial, sans-serif;
+  font-size: clamp(1.2rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 7px;
+  text-shadow: 0 1px 6px #23e6eb, 0 0 22px #46fff0a3;
+  margin: 0;
+  animation: flicker 0.9s cubic-bezier(.8,2,.6,1.1) infinite alternate;
+}
+
+@keyframes flicker {
+  0% {
+    opacity: 0.76;
+    text-shadow:
+      2px 2px 10px #51ffe8,
+      0 4px 32px #06c0f3a9,
+      0 0 32px #52ff63,
+      0 1px 0 #e8fff5;
+  }
+  100% {
+    opacity: 1;
+    text-shadow:
+      2px 2px 24px #00ffe3,
+      0 6px 60px #47d1f3c7,
+      0 0 100px #4dffb0,
+      0 1px 0 #b2ffe9;
+  }
+}
+
+@media (max-width: 700px) {
+  .main-header {
+    min-height: 120px;
+    height: 30vw;
+    max-height: 180px;
+  }
+  .text-effect-main { font-size: clamp(1.2rem, 8vw, 2.5rem);}
+  .text-effect-sub  { font-size: clamp(1rem, 5vw, 1.2rem);}
+}

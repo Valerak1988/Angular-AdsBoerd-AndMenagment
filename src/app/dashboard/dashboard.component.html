@@ -1,0 +1,37 @@
+<div class="background-effect">
+  <div class="glowing" *ngFor="let n of [1,2,3,4]">
+    <span style="--i:1;"></span>
+    <span style="--i:2;"></span>
+    <span style="--i:3;"></span>
+  </div>
+</div>
+
+<div class="dashboard-btns-container"
+     [class.two-buttons]="visibleButtons.length === 2">
+
+  <button class="btn dashboard-btn"
+          *ngFor="let btn of visibleButtons"
+          (click)="showPanel(btn.panel)">
+    <i [class]="btn.icon"></i>
+    <span class="fw-bold mt-2">{{ btn.label }}</span>
+  </button>
+</div>
+
+
+<div class="categories-list-outer" *ngIf="currentPanel === 'categories'" [@slidePanel]>
+  <app-categories-list
+  (selectCategory)="openPostsWithCategory($event)"
+></app-categories-list>
+</div>
+
+<div class="category-edit-outer" *ngIf="currentPanel === 'add-category'" [@slidePanel]>
+  <app-manage-category (closePanel)="closePanel()"></app-manage-category>
+</div>
+
+<div class="category-edit-outer" *ngIf="currentPanel === 'new'" [@slidePanel]>
+  <app-new-post (closePanel)="closePanel()"></app-new-post>
+</div>
+
+<div class="category-edit-outer" *ngIf="currentPanel === 'ads'" [@slidePanel]>
+  <app-all-post (closePanel)="closePanel()"></app-all-post>
+</div>

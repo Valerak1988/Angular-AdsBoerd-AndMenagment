@@ -1,0 +1,180 @@
+<div class="category-edit-panel" #panelAnchor>
+
+  <div *ngIf="formSubmitted && postForm.invalid" class="system-alert">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    לא ניתן לשמור מודעה — חובה למלא את כל השדות החיוניים.
+  </div>
+
+  <div #formAnchor class="add-category-form-outer" *ngIf="showAddForm" [@slideAddCategory]>
+    <form [formGroup]="postForm" class="add-category-card" (ngSubmit)="addPost()">
+      <div class="form-title mb-4">
+        <i class="bi bi-plus-circle"></i>
+        {{ editMode ? 'עריכת מודעה' : 'הוספת מודעה' }}
+      </div>
+      <div class="title-group form-group mb-3">
+        <label>כותרת מודעה <span class="text-danger">*</span></label>
+        <input type="text" class="form-control custom-input title-input"
+          formControlName="title" placeholder="כותרת" />
+        <div *ngIf="postForm.get('title')?.invalid && (postForm.get('title')?.touched || formSubmitted)" class="form-text text-danger">
+          <i class="bi bi-x-circle" style="margin-left:5px;font-size:1.15em;"></i>
+          חובה להזין כותרת
+        </div>
+      </div>
+      <div class="details-group form-group mb-3">
+        <label>פירוט</label>
+        <textarea class="form-control custom-input details-input"
+          formControlName="content" placeholder="פירוט"></textarea>
+      </div>
+
+      <div class="form-row-modern">
+        <div class="form-group flex-modern">
+          <label>קטגוריה <span class="text-danger">*</span></label>
+          <select class="form-control custom-input select-modern" formControlName="categoryId">
+            <option value="">בחר קטגוריה</option>
+            <option *ngFor="let c of categories" [value]="c.id">{{ c.name }}</option>
+          </select>
+          <div *ngIf="postForm.get('categoryId')?.invalid && (postForm.get('categoryId')?.touched || formSubmitted)" class="form-text text-danger">
+            חובה לבחור קטגוריה
+          </div>
+        </div>
+        <div class="form-group flex-modern">
+          <label>סטטוס</label>
+          <select class="form-control custom-input select-modern" formControlName="status">
+            <option value="published">פורסם</option>
+            <option value="draft">טיוטה</option>
+            <option value="archived">ארכיון</option>
+          </select>
+        </div>
+        <div class="form-group flex-modern">
+          <label>מודגש?</label>
+          <button type="button" class="btn-featured"
+            [class.active]="postForm.value.isFeatured"
+            (click)="toggleFeatured()">
+            <i class="bi" [ngClass]="postForm.value.isFeatured ? 'bi-star-fill' : 'bi-star'"></i>
+            {{ postForm.value.isFeatured ? 'מודגש' : 'לא מודגש' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-row">
+        <label class="preview-label">תצוגה מקדימה</label>
+        <label class="preview-img-fancy preview-large" tabindex="0">
+          <input 
+            type="file" 
+            class="preview-file-input" 
+            (change)="onFileSelected($event)"
+            accept="image/*"
+            tabindex="-1"
+            hidden
+          />
+          <ng-container *ngIf="postForm.value.imageUrl; else placeholder">
+            <img [src]="postForm.value.imageUrl" alt="תמונה" class="img-thumbnail" />
+          </ng-container>
+          <ng-template #placeholder>
+            <div class="img-placeholder-fancy d-flex align-items-center justify-content-center">
+              <i class="bi bi-image" style="font-size: 3.2rem;"></i>
+              <div class="preview-text-fancy">תצוגת מקדימה</div>
+            </div>
+          </ng-template>
+          <div class="edit-icon-fancy">
+            <i class="bi bi-cloud-arrow-up"></i>
+          </div>
+        </label>
+      </div>
+
+      <div class="form-actions mt-4">
+        <button class="btn btn-add-category"
+          [disabled]="isLoading" type="submit">
+          <i class="bi bi-check-circle"></i>
+          {{ editMode ? 'שמור שינוי' : 'הוסף מודעה' }}
+        </button>
+        <button class="btn btn-cancel"
+          type="button" [disabled]="isLoading" (click)="toggleAddPost()">
+          <i class="bi bi-x-circle"></i>
+          ביטול
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <span class="category-title">ניהול מודעות</span>
+
+  <div class="category-edit-controls mb-4 d-flex justify-content-center gap-3">
+    <button class="btn btn-add-category" (click)="toggleAddPost()">
+      <i class="bi bi-plus-circle"></i> הוסף מודעה
+    </button>
+    <button class="btn btn-cancel" (click)="onClose()">
+      <i class="bi bi-x-circle"></i> סגור
+    </button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="category-table table align-middle">
+      <thead>
+        <tr>
+          <th>כותרת</th>
+          <th>פירוט</th>
+          <th>קטגוריה</th>
+          <th>תמונה</th>
+          <th>תאריך יצירה/עדכון</th>
+          <th>מודגש?</th>
+          <th>סטטוס</th>
+          <th>דירוג</th>
+          <th>פעולות</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of posts; let i = index">
+          <td>{{ p.title }}</td>
+          <td>
+            {{ p.content.length > 60 ? (p.content | slice:0:60) + '...' : p.content }}
+          </td>
+          <td>{{ p.category }}</td>
+          <td>
+            <img [src]="p.imageUrl" alt="מודעה" width="48" height="48">
+          </td>
+          <td>
+            <div>
+              <b>נוצר:</b>
+              <span *ngIf="p.createdAt?.toDate">{{ p.createdAt.toDate() | date:'dd/MM/yy HH:mm' }}</span>
+              <span *ngIf="!p.createdAt?.toDate">{{ p.createdAt | date:'dd/MM/yy HH:mm' }}</span>
+            </div>
+            <div *ngIf="p.updatedAt">
+              <b>עודכן:</b>
+              <span *ngIf="p.updatedAt?.toDate">{{ p.updatedAt.toDate() | date:'dd/MM/yy HH:mm' }}</span>
+              <span *ngIf="!p.updatedAt?.toDate">{{ p.updatedAt | date:'dd/MM/yy HH:mm' }}</span>
+            </div>
+          </td>
+          <td>
+            <span *ngIf="p.isFeatured">✔️</span>
+            <span *ngIf="!p.isFeatured" class="text-muted">—</span>
+          </td>
+          <td>
+            <span class="status-badge"
+              [class.status-published]="p.status === 'published'"
+              [class.status-draft]="p.status === 'draft'"
+              [class.status-archived]="p.status === 'archived'">
+              {{ p.status === 'published' ? 'פורסם' : (p.status === 'draft' ? 'טיוטה' : 'ארכיון') }}
+            </span>
+          </td>
+          <td>
+            <span *ngIf="p.ratingCount && p.ratingCount > 0">
+              ⭐ {{ p.rating?.toFixed(1) }} ({{ p.ratingCount }})
+            </span>
+            <span *ngIf="!p.ratingCount || p.ratingCount === 0" class="text-muted">
+              —
+            </span>
+          </td>
+          <td class="actions-cell">
+            <button class="btn btn-table btn-table-edit" (click)="toggleAddPost(p, i)">
+              <i class="bi bi-pencil-square"></i>
+            </button>
+            <button class="btn btn-table btn-table-delete" (click)="deletePost(i)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div #panelAnchor class="categories-list-panel">
+  <span class="category-title">קטגוריות</span>
+
+  <div class="categories-list-grid">
+    <ng-container *ngFor="let row of getCategoryRows()">
+      <div class="categories-row">
+        <ng-container *ngFor="let cat of row">
+
+          <div class="category-card" (click)="onCategoryClick(cat.id)">
+            
+            <div class="cat-thumb" [class.placeholder]="!cat.imageUrl">
+              <img *ngIf="cat.imageUrl; else noImg"
+                   [src]="cat.imageUrl"
+                   alt="{{ cat.name }}" />
+              <ng-template #noImg>
+                <i class="bi bi-image"></i>
+              </ng-template>
+            </div>
+
+            
+            <span class="category-name">{{ cat.name }}</span>
+            <span class="category-count" [ngClass]="cat.badgeClass">{{ cat.count }}</span>
+          </div>
+
+        </ng-container>
+      </div>
+    </ng-container>
+  </div>
+</div>

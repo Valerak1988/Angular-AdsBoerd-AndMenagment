@@ -1,0 +1,18 @@
+<div class="filter-bar-container">
+  <select [(ngModel)]="filter.categoryId" (change)="onFilterChange()" class="filter-select">
+    <option value="">כל הקטגוריות</option>
+    <option *ngFor="let cat of categories" [value]="cat.id">{{cat.name}}</option>
+  </select>
+
+  <select [(ngModel)]="filter.sortBy" (change)="onFilterChange()" class="filter-select">
+    <option value="">ללא סינון</option>
+    <option value="title">שם</option>
+    <option value="createdAt">תאריך</option>
+    <option value="rating">דירוג</option>
+  </select>
+
+  <select [(ngModel)]="filter.order" (change)="onFilterChange()" class="filter-select">
+    <option value="asc">סדר עולה</option>
+    <option value="desc">סדר יורד</option>
+  </select>
+</div>

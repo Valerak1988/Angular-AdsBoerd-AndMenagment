@@ -1,0 +1,21 @@
+<button class="footer-toggle-btn" (click)="toggleFooter()" [attr.aria-expanded]="footerOpen">
+  <i class="bi" [ngClass]="footerOpen ? 'bi-chevron-down' : 'bi-chevron-up'"></i>
+</button>
+
+<footer class="footer-bar" [class.open]="footerOpen">
+  <div class="footer-content">
+    <span class="footer-title">Created By</span>
+    <span class="footer-name">
+      Valery Kornilov
+      <i class="bi bi-person-circle"></i>
+    </span>
+    <span class="footer-name">
+      Orel Levi
+      <i class="bi bi-person-circle"></i>
+    </span>
+    <span class="footer-name">
+      Vered Haim
+      <i class="bi bi-person-circle"></i>
+    </span>
+  </div>
+</footer>

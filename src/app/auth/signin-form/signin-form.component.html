@@ -1,0 +1,165 @@
+<div class="background">
+  <div class="shape"></div>
+  <div class="shape"></div>
+</div>
+
+<form (submit)="onSubmit(signInForm)" #signInForm="ngForm" novalidate>
+  
+  <div class="logo-ellipse">
+    <img src="assets/angular.svg" alt="Angular Logo" />
+  </div>
+
+  <h3>הרשמה</h3>
+
+  
+  <div *ngIf="errorMsg" class="error" style="text-align:center; margin-bottom:10px;">
+    {{ errorMsg }}
+  </div>
+
+ 
+  <div class="step" [class.active]="currentStep === 1">
+    <label for="username">בחר שם משתמש</label>
+    <input
+      id="username"
+      name="username"
+      type="text"
+      placeholder="בחר שם משתמש"
+      [(ngModel)]="formData.username"
+      required
+      minlength="3"
+      #username="ngModel"
+      [ngClass]="{'invalid': username.invalid && username.touched}"
+    />
+    <div class="error" *ngIf="username.invalid && username.touched">
+      יש להזין שם משתמש עם לפחות 3 תווים
+    </div>
+  </div>
+
+  
+  <div class="step" [class.active]="currentStep === 2">
+    <label for="email">הזן כתובת אימייל</label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      placeholder="הזן כתובת אימייל"
+      [(ngModel)]="formData.email"
+      required
+      #email="ngModel"
+      [ngClass]="{'invalid': email.invalid && email.touched}"
+    />
+    <div class="error" *ngIf="email.invalid && email.touched">
+      יש להזין כתובת אימייל חוקית
+    </div>
+  </div>
+
+  
+  <div class="step" [class.active]="currentStep === 3">
+    <label for="password">הזן סיסמה</label>
+    <input
+      id="password"
+      name="password"
+      type="password"
+      placeholder="הזן סיסמה"
+      [(ngModel)]="formData.password"
+      required
+      minlength="8"
+      [attr.pattern]="passwordPattern"
+      #password="ngModel"
+      [ngClass]="{'invalid': password.invalid && password.touched}"
+      (ngModelChange)="checkPasswords()"
+    />
+    <div class="error" *ngIf="password.invalid && password.touched">
+      הסיסמה חייבת להיות לפחות 8 תווים ולכלול אותיות ומספרים
+    </div>
+
+    <label for="confirmPassword">אמת סיסמה</label>
+    <input
+      id="confirmPassword"
+      name="confirmPassword"
+      type="password"
+      placeholder="אמת סיסמה"
+      [(ngModel)]="formData.confirmPassword"
+      required
+      #confirmPassword="ngModel"
+      [ngClass]="{'invalid': passwordsMismatch && confirmPassword.touched}"
+      (ngModelChange)="checkPasswords()"
+    />
+    <div class="error" *ngIf="passwordsMismatch && confirmPassword.touched">
+      הסיסמאות אינן תואמות
+    </div>
+  </div>
+
+  
+  <div class="step" [class.active]="currentStep === 4">
+    <label class="preview-label">תמונת פרופיל (לא חובה)</label>
+
+    <label class="preview-img-fancy preview-large" tabindex="0">
+      <input
+        type="file"
+        class="preview-file-input"
+        accept="image/*"
+        (change)="onFileSelected($event)"
+        tabindex="-1"
+        hidden
+      />
+      <ng-container *ngIf="profilePreviewUrl; else placeholder">
+        <img [src]="profilePreviewUrl" alt="תמונה" class="img-thumbnail" />
+      </ng-container>
+      <ng-template #placeholder>
+        <div class="img-placeholder-fancy">
+          <i class="bi bi-image" style="font-size: 2.6rem;"></i>
+          <div class="preview-text-fancy">תצוגה מקדימה</div>
+        </div>
+      </ng-template>
+      <div class="edit-icon-fancy">
+        <i class="bi bi-cloud-arrow-up"></i>
+      </div>
+    </label>
+
+    <div *ngIf="formData.profileImage" class="file-name">
+      נבחר: {{ formData.profileImage.name }}
+    </div>
+  </div>
+
+
+  <div class="step" [class.active]="currentStep === 5">
+    <h4>תקנות האתר</h4>
+    <p>
+      בחתימה זו אני מתחייב לתת לסטודנטים שעשו את הפרויקט ציון 100.
+      במידה ואינך מסכים אנא צור קשר עם דניאל לסגירת עסקה חדשה.
+    </p>
+    <label class="checkbox-label">
+      <input
+        type="checkbox"
+        [(ngModel)]="formData.agreeToTerms"
+        name="agreeToTerms"
+        required
+        #agreeToTerms="ngModel"
+      />
+      אני מאשר את תקנות האתר
+    </label>
+    <div class="error" *ngIf="agreeToTerms.invalid && agreeToTerms.touched">
+      יש לאשר את תקנות האתר כדי להמשיך
+    </div>
+  </div>
+
+
+  <div class="navigation-buttons">
+    <button type="button" (click)="prevStep()" [disabled]="currentStep === 1 || isLoading">הקודם</button>
+    <button
+      type="button"
+      (click)="nextStep()"
+      *ngIf="currentStep < 5"
+      [disabled]="!canGoNext() || isLoading">
+      הבא
+    </button>
+    <button
+      type="submit"
+      *ngIf="currentStep === 5"
+      [disabled]="!canSubmit(signInForm) || isLoading"
+      [attr.aria-busy]="isLoading">
+      {{ isLoading ? 'יוצר חשבון...' : 'סיום' }}
+    </button>
+  </div>
+</form>

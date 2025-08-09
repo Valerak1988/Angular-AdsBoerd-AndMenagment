@@ -1,0 +1,53 @@
+<div class="card-container" *ngIf="post">
+  <div class="card-image">
+    <img [src]="post.imageUrl || 'https://via.placeholder.com/350x170?text=No+Image'" alt="post image" />
+    <div class="card-date">
+      <span class="card-date-day">{{ getDay(post.createdAt) }}</span>
+      <span class="card-date-month">{{ getMonthName(post.createdAt) }}</span>
+    </div>
+  </div>
+  <div class="card-content">
+    <h1>{{ post.title }}</h1>
+    <div class="card-meta">
+      <span class="card-category">{{ post.category || post.categoryId }}</span>
+      <span class="card-dot"></span>
+      <span class="card-pubdate">{{ getFormattedDate(post.createdAt) }}</span>
+    </div>
+
+    <hr />
+
+    <div class="card-text">
+      {{ post.content }}
+    </div>
+
+    <div class="card-footer">
+      <div class="card-rating" (mouseleave)="hoverRating = 0">
+        <ng-container *ngFor="let s of [1,2,3,4,5]; let i = index">
+          <button
+            type="button"
+            class="star-btn"
+            [attr.aria-label]="'דרג ' + (i + 1) + ' כוכבים'"
+            (mouseenter)="hoverRating = i + 1"
+            (click)="$event.preventDefault(); $event.stopPropagation(); setRating(i + 1)"
+            (keydown)="onStarKey(i, $event)"
+          >
+            <i
+              class="bi"
+              [ngClass]="
+                (hoverRating ? hoverRating > i : (userRating || post.rating || 0) > i)
+                  ? 'bi-star-fill'
+                  : 'bi-star'
+              "
+              aria-hidden="true"
+            ></i>
+          </button>
+        </ng-container>
+      </div>
+      <button class="card-btn" (click)="close()" type="button" aria-label="סגור פרטי מודעה" title="סגור">
+        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <span class="rating-message" *ngIf="msg">{{ msg }}</span>
+  </div>
+</div>
